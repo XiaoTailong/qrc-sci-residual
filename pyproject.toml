@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qrc-sci-residual"
+version = "0.1.0"
+description = "Multi-Step Unrolled Rollout Training (MSURT) for residual-feedback QRC time-series prediction."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "scipy>=1.12",
+    "tensorcircuit>=0.12",
+    "jax>=0.4",
+    "jaxlib>=0.4",
+    "optax>=0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests that run the full learned-feedback training path",
+]
